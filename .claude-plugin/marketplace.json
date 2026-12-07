@@ -1,0 +1,11 @@
+{
+  "name": "engi-match-plugin",
+  "owner": { "name": "maazizit" },
+  "plugins": [
+    {
+      "name": "engi-match",
+      "source": "./",
+      "description": "Matching CV ↔ offres, suivi candidats, messages client (RH / ESN)."
+    }
+  ]
+}

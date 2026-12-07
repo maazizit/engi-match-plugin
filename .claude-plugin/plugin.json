@@ -1,0 +1,8 @@
+{
+  "name": "engi-match",
+  "version": "0.1.0",
+  "description": "Assistant RH/ESN : matching CV ↔ offres, préparation des entretiens, messages client, sourcing interne.",
+  "author": { "name": "maazizit" },
+  "license": "MIT",
+  "keywords": ["recrutement", "rh", "esn", "cv", "matching"]
+}

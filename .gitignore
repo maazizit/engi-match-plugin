@@ -1,0 +1,6 @@
+# Données personnelles de candidats : ne JAMAIS commiter (RGPD)
+/cvs/
+/suivi/
+/sourcing/
+# Les exemples fictifs restent versionnés dans examples/
+.DS_Store
