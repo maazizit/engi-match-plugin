@@ -38,7 +38,7 @@ claude plugin marketplace add https://github.com/maazizit/engi-match-plugin.git
 claude plugin install engi-match@engi-match
 ```
 
-4. Restart the session, type `/engi-match:source`, paste the offer, answer the questions (city, remote, budget, platforms). The shortlist page opens next to the conversation.
+4. Restart the session, type `/engi-match:source`, paste the offer, answer the questions (city, remote, contract, platforms). The shortlist page opens next to the conversation.
 
 For LinkedIn results beyond public snippets, install the Claude in Chrome extension and stay signed in to LinkedIn in Chrome.
 

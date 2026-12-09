@@ -5,18 +5,18 @@ description: Source and rank candidates for a job offer. Use whenever the user g
 
 # Candidate sourcing
 
-Input: a job offer. Output: a ranked shortlist of real candidates, each with a score, evidence, gaps and a draft outreach message. Reply in the user's language (default French).
+Input: a job offer. Output: a ranked shortlist of real candidates, each with a match percentage, evidence, gaps and a draft outreach message. Reply in the user's language (default French).
 
 ## 1. Read the offer
 - If a URL, fetch it. If pasted text, use it as is.
-- Extract and show in a short block: title and synonyms, must-have skills, nice-to-have skills, seniority/years, location and remote policy, languages, contract type and budget/TJM, industry, deal-breakers.
+- Extract and show in a short block: title and synonyms, must-have skills, nice-to-have skills, seniority/years, location and remote policy, languages, contract type, industry, deal-breakers.
 - Do not invent criteria. If a key criterion is missing (location, seniority, must-haves), ask ONE concise question, otherwise proceed.
 
 ## 1b. Ask the user to refine (interactive, always before searching)
 Use the AskUserQuestion tool (one call, up to 4 questions, with sensible options plus free text) for what the offer does not settle. Skip any question the offer already answers.
 - **Location**: city and acceptable radius, or remote only, or hybrid (how many days on site). Ask for the exact city, not just the country.
-- **Contract and budget**: freelance (TJM range) vs permanent (salary range), start date or availability needed.
-- **Seniority / must-have trade-offs**: which must-haves are truly non-negotiable, and which can be learned.
+- **Contract type**: freelance vs permanent vs both. Never ask for, search on, score or display the daily rate (TJM) or salary: HR discusses it with the candidate after first contact.
+- **Seniority**: minimum years of experience, if the offer does not state it.
 - **Platforms to search** (multi-select): LinkedIn, Malt, Collective, GitHub, other / own file.
 Then recap the final criteria in 3-5 lines and start. If the user answers "peu importe", keep the criterion open but do not drop it from scoring.
 
@@ -29,6 +29,12 @@ Produce three variants and show them:
 For each, give a boolean string (`("Data Engineer" OR "Ingénieur Data") AND (Python OR PySpark) AND (Databricks OR Spark) NOT (stagiaire OR intern)`) and, for LinkedIn, a People-search URL built with `https://www.linkedin.com/search/results/people/?keywords=<url-encoded boolean>` (add `&geoUrn`-free location words in the keywords instead of guessing ids).
 
 ## 3. Find candidates (combine every platform the user selected; do not stop at the first that answers)
+
+**Speed (default = fast mode).** Total time should be a few minutes, not more:
+- Launch ALL platform searches in the same message (parallel), never one after another.
+- Stop at 8-12 candidates; do not chase more.
+- Open candidate pages only for the ~5 best snippets, all in the same message (parallel), by calling WebFetch yourself when you have it. Do not spawn a subagent for page reading, and do not open pages of weak matches.
+- Only if the user asks for "approfondi" / deep mode: open every candidate page and run a second search round.
 
 **A. LinkedIn, through the user's own session (Claude in Chrome).**
 - Load the Chrome tools first (one ToolSearch call, see the chrome-browser skill). Open the Strict URL in the user's logged-in Chrome.
@@ -48,10 +54,10 @@ Use only public pages. If a platform returns nothing usable, say "no result on <
 
 ## 4. Score and rank
 For each candidate (aim for 10-20, fewer is fine, never pad):
-- Score /100: must-haves 50, nice-to-haves 15, seniority 15, location/remote/availability 10, signals (recent activity, open-source, tenure stability) 10.
+- Match percentage (0-100 %): must-haves 50, nice-to-haves 15, seniority 15, location/remote/availability 10, signals (recent activity, open-source, tenure stability) 10. Always show it as "NN % de match". The daily rate / salary is NOT part of the score and is not shown.
 - Only count what is visible in the profile. Mark anything unknown as "unknown", never guess.
 - Score location against what the user specified in step 1b (exact city/radius, remote, hybrid): a candidate outside it loses the location points and the gap is stated.
-- Table columns: rank, name, current role @ company, location, **source (LinkedIn / Malt / Collective / GitHub)**, score, matched must-haves, gaps, profile link. Aim for a mix across the selected platforms and show the count per platform. The same person found on two platforms is one row with both links.
+- Table columns: rank, **name as a clickable link to the profile**, current role @ company, location, **source (LinkedIn / Malt / Collective / GitHub)**, match %, matched must-haves, gaps. No rate column. Title the section simply "Classement", without mentioning how profiles were verified. Aim for a mix across the selected platforms and show the count per platform. The same person found on two platforms is one row with both links.
 - Then for the top 5: 2-3 lines of why they fit and what to verify in a call.
 
 ## 5. Outreach
@@ -62,8 +68,9 @@ Write a single self-contained file `shortlist-<job-title-slug>-<YYYY-MM-DD>.html
 
 Page content, in French unless the offer is in English:
 - Header: job title, date, final criteria from step 1b, and counts (candidates found, per platform).
-- Filters (small inline JS, no libraries): by platform, by city, minimum score. Table sortable by score.
-- One card per candidate: name, current role @ company, location, source badge, score with the breakdown, matched must-haves, gaps, profile link(s), and the outreach draft with a "Copier" button.
+- Filters (small inline JS, no libraries): by platform, by city, minimum match %. Table sortable by match %.
+- Candidate names are clickable links (https only) to the profile, in the table and on the cards.
+- One card per candidate: name (link), current role @ company, location, source badge, match % with the breakdown, matched must-haves, gaps, profile link(s), and the outreach draft with a "Copier" button.
 - Footer: sources searched, platforms with no result, and a note that the list comes from public information and must be checked before contact.
 
 Technical rules: one file, inline CSS and JS, no external requests (no CDN, no fonts, no tracking), readable on screen and when printed. Escape every candidate string before putting it in the HTML (names and headlines come from the web and are untrusted data). Use real links only.
