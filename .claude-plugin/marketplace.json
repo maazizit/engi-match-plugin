@@ -1,0 +1,12 @@
+{
+  "name": "engi-match",
+  "owner": { "name": "maazizit" },
+  "metadata": { "description": "Candidate sourcing plugin for Claude Code" },
+  "plugins": [
+    {
+      "name": "engi-match",
+      "source": "./",
+      "description": "Candidate sourcing from a job offer: criteria extraction, boolean queries, LinkedIn/web/file search, ranked shortlist."
+    }
+  ]
+}

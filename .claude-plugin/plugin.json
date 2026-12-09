@@ -1,0 +1,8 @@
+{
+  "name": "engi-match",
+  "version": "0.1.0",
+  "description": "Candidate sourcing: give a job offer, get a ranked shortlist of candidates (LinkedIn via your own browser session, public web, or your own files).",
+  "author": { "name": "maazizit" },
+  "repository": "https://github.com/maazizit/engi-match-plugin",
+  "license": "MIT"
+}
