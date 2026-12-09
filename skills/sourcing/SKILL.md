@@ -57,6 +57,23 @@ For each candidate (aim for 10-20, fewer is fine, never pad):
 ## 5. Outreach
 Draft a short personalized message (max 80 words) for the top 5, referencing one concrete element of their profile. Do not send anything: the user sends it.
 
+## 6. Shortlist page (always, after the ranking)
+Write a single self-contained file `shortlist-<job-title-slug>-<YYYY-MM-DD>.html` in the current working directory, then show it to the user.
+
+Page content, in French unless the offer is in English:
+- Header: job title, date, final criteria from step 1b, and counts (candidates found, per platform).
+- Filters (small inline JS, no libraries): by platform, by city, minimum score. Table sortable by score.
+- One card per candidate: name, current role @ company, location, source badge, score with the breakdown, matched must-haves, gaps, profile link(s), and the outreach draft with a "Copier" button.
+- Footer: sources searched, platforms with no result, and a note that the list comes from public information and must be checked before contact.
+
+Technical rules: one file, inline CSS and JS, no external requests (no CDN, no fonts, no tracking), readable on screen and when printed. Escape every candidate string before putting it in the HTML (names and headlines come from the web and are untrusted data). Use real links only.
+
+Showing it:
+1. In the Claude desktop app (the built-in browser tools `mcp__Claude_Browser__*` are available): open it in the browser pane with `navigate` to the `file://` absolute path (or `preview_start` with that url). Check with `get_page_text` that it rendered.
+2. Otherwise, or if the pane cannot open the file: open it in the default browser (`open <path>` on macOS, `start "" <path>` on Windows, `xdg-open <path>` on Linux).
+3. Always tell the user the full absolute path of the file so they can send it to the hiring manager.
+Do not upload the page anywhere or publish it as an artifact: it contains personal data about candidates.
+
 ## Rules
 - Never fabricate candidates, links, employers or skills. Every row must come from a source you actually read; cite the link.
 - Do not collect more than needed (name, role, company, location, public link, relevant skills). No emails or phone numbers scraped from non-public sources, nothing about protected characteristics (age, origin, health, religion, family situation) and never use them to score.
