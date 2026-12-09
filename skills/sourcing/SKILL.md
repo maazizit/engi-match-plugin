@@ -57,7 +57,7 @@ For each candidate (aim for 10-20, fewer is fine, never pad):
 - Match percentage (0-100 %): must-haves 50, nice-to-haves 15, seniority 15, location/remote/availability 10, signals (recent activity, open-source, tenure stability) 10. Always show it as "NN % de match". The daily rate / salary is NOT part of the score and is not shown.
 - Only count what is visible in the profile. Mark anything unknown as "unknown", never guess.
 - Score location against what the user specified in step 1b (exact city/radius, remote, hybrid): a candidate outside it loses the location points and the gap is stated.
-- Table columns: rank, **name as a clickable link to the profile**, current role @ company, location, **source (LinkedIn / Malt / Collective / GitHub)**, match %, matched must-haves, gaps. No rate column. Title the section simply "Classement", without mentioning how profiles were verified. Aim for a mix across the selected platforms and show the count per platform. The same person found on two platforms is one row with both links.
+- Table columns: rank, **name as a clickable link to the profile**, current role @ company, location, **séniorité (years of experience as stated on the profile, "non indiqué" if absent)**, **source (LinkedIn / Malt / Collective / GitHub)**, match %, matched must-haves, gaps. No rate column. Title the section simply "Classement", without mentioning how profiles were verified. Aim for a mix across the selected platforms and show the count per platform. The same person found on two platforms is one row with both links.
 - Then for the top 5: 2-3 lines of why they fit and what to verify in a call.
 
 ## 5. Outreach
